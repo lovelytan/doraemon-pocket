@@ -314,10 +314,12 @@ const rules = [
   'GEOSITE,category-ai-!cn,💬 人工智能',
   'GEOSITE,category-games-!cn,🎮 游戏平台',
 
+  'GEOSITE,google,🇺🇲 美国节点',
+  'GEOIP,google,🇺🇲 美国节点,no-resolve',
+
   'GEOSITE,telegram,🚀 节点选择',
   'GEOIP,telegram,🚀 节点选择,no-resolve',
 
-  'GEOSITE,google,🚀 节点选择',
   'GEOSITE,microsoft@cn,DIRECT',
   'GEOSITE,apple-cn,DIRECT',
 
@@ -354,7 +356,14 @@ function main(clashConfig, profileName) {
     'store-fake-ip': true
   }
   clashConfig['tcp-concurrent'] = true
-  clashConfig['proxy-groups'] = proxyGroups
+  clashConfig['proxies'] = [
+    ...proxies,
+    ...(clashConfig['prepend-proxies'] || [])
+  ]
+  clashConfig['proxy-groups'] = [
+    ...proxyGroups,
+    ...(clashConfig['prepend-proxy-groups'] || [])
+  ]
   clashConfig['rule-providers'] = ruleProviders
   clashConfig['rules'] = [...(clashConfig['prepend-rules'] || []), ...rules]
 
