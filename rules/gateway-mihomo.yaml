@@ -117,8 +117,6 @@ proxy-providers:
 proxy-groups:
   - name: 🚀 节点选择
     type: select
-    use:
-      - 1yuan
     proxies:
       - 🗺 地区节点
       - ⬇️ 低倍节点
